@@ -1,0 +1,82 @@
+name: application
+description: "RFID Card Payment System - Flutter App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Networking
+  dio: ^5.7.0
+
+  # تخزين آمن للـ JWT tokens
+  flutter_secure_storage: ^9.2.2
+
+  # تنسيق التواريخ بشكل عربي مقروء
+  intl: ^0.19.0
+
+  # قراءة UID البطاقات الفيزيائية (RFID/NFC) عبر NFC الهاتف نفسه
+  nfc_manager: ^3.5.0
+
+  # خطوط Cairo (عناوين) و Tajawal (نصوص) — هوية طباعية عربية مميزة
+  google_fonts: ^6.2.1
+
+  # قراءة إعدادات البيئة من ملف .env (عنوان السيرفر baseUrl)
+  flutter_dotenv: ^5.2.1
+
+  # توليد ومسح رمز QR (لتبسيط تفعيل حساب الزبون)
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^5.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # توليد أيقونة التطبيق لكل المنصات من صورة واحدة
+  flutter_launcher_icons: ^0.14.3
+
+  # توليد شاشة splash أصلية (Native) بدون flicker عند الإقلاع
+  flutter_native_splash: ^2.4.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/splash/
+    - .env
+
+# ============================================================
+# إعداد أيقونة التطبيق — شغّل بعد pub get:
+#   dart run flutter_launcher_icons
+# ============================================================
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  # أيقونة Adaptive لأندرويد (خلفية خضراء + البطاقة الذهبية فوقها فقط)
+  adaptive_icon_background: "#0D3B24"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 21
+
+# ============================================================
+# إعداد شاشة splash — شغّل بعد pub get:
+#   dart run flutter_native_splash:create
+# ============================================================
+flutter_native_splash:
+  color: "#0D3B24"
+  image: assets/splash/splash_logo.png
+  android_12:
+    color: "#0D3B24"
+    image: assets/splash/splash_logo.png
+  android: true
+  ios: true

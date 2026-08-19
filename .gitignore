@@ -1,0 +1,11 @@
+# Environment variables (extra safety net at repo root)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
